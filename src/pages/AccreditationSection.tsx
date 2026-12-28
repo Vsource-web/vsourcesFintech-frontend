@@ -1,150 +1,124 @@
 import React, { memo } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import "./Accreditation.css";
 
-// ✅ Preconnect to Cloudinary CDN for faster first-byte
-const PreconnectLinks = () => (
-  <>
-    <link rel="preconnect" href="https://res.cloudinary.com" />
-    <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-  </>
-);
+interface AccreditationLogo {
+  src: string;
+  alt: string;
+  href?: string;
+}
 
-const Accreditation = memo(() => {
+interface AccreditationGroup {
+  id: string;
+  title: string;
+  logos: AccreditationLogo[];
+}
+
+const accreditationGroups: AccreditationGroup[] = [
+  {
+    id: "accreditation",
+    title: "ACCREDITATION",
+    logos: [
+      {
+        src: "/assets/images/icef.webp",
+        alt: "ICEF Accreditation",
+        href: "https://www.icef.com/agency/0016M00002d5M0sQAE",
+      },
+    ],
+  },
+  {
+    id: "certifications",
+    title: "CERTIFICATIONS",
+    logos: [
+      {
+        src: "/assets/images/BritishCouncil.png",
+        alt: "British Council Certification",
+      },
+      {
+        src: "/assets/images/ets.jpeg",
+        alt: "ETS Certification",
+      },
+    ],
+  },
+  {
+    id: "memberships",
+    title: "MEMBERSHIPS",
+    logos: [
+      {
+        src: "/assets/images/images.png",
+        alt: "EAIE Membership",
+      },
+      {
+        src: "/assets/images/nafsa.jpg",
+        alt: "NAFSA Membership",
+      },
+    ],
+  },
+];
+
+const LogoItem = memo(function LogoItem({ logo }: { logo: AccreditationLogo }) {
+  const image = (
+    <motion.img
+      src={logo.src}
+      alt={logo.alt}
+      loading="lazy"
+      decoding="async"
+      whileHover={{ scale: 1.05 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className="h-[80px] w-full max-w-[220px] object-contain sm:h-[95px] lg:h-[110px]"
+    />
+  );
+
+  return logo.href ? (
+    <a
+      href={logo.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex min-w-0 items-center justify-center rounded-lg p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+    >
+      {image}
+    </a>
+  ) : (
+    <div className="flex min-w-0 items-center justify-center p-2">{image}</div>
+  );
+});
+
+const Accreditation = memo(function Accreditation() {
   return (
-    <>
-      <PreconnectLinks />
-
-      <div className="w-full max-w-[1400px] mx-auto px-4 py-8">
-        {/* Desktop View */}
-        <div className="desktop-marquee">
-          <div className="accreditation-wrapper">
-            {/* ===== ACCREDITATION ===== */}
-            <Link
-              to="https://www.icef.com/agency/0016M00002d5M0sQAE"
-              className="accreditation-section"
-              data-aos="fade-right"
-              data-aos-duration="1000"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <h2 className="section-title">ACCREDITATION</h2>
-              <motion.img
-                src="/assets/images/icef.webp"
-                alt="ICEF Accreditation"
-                loading="lazy"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-                className="accreditation-img large-img"
-              />
-            </Link>
-
-            {/* ===== CERTIFICATIONS ===== */}
+    <section
+      aria-label="Accreditations, certifications and memberships"
+      className="w-full overflow-hidden bg-white py-6 sm:py-8 lg:py-10"
+    >
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-start gap-y-6 md:grid-cols-5 md:gap-x-4 lg:gap-x-6">
+          {accreditationGroups.map((group) => (
             <div
-              className="accreditation-section"
-              data-aos="fade-right"
-              data-aos-duration="1000"
+              key={group.id}
+              data-aos="fade-up"
+              data-aos-duration="800"
+              className={`min-w-0 ${
+                group.logos.length === 1 ? "md:col-span-1" : "md:col-span-2"
+              }`}
             >
-              <h2 className="section-title">CERTIFICATIONS</h2>
-              <motion.img
-                src="/assets/images/ets.jpeg"
-                alt="ETS Certification"
-                loading="lazy"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-                className="accreditation-img large-img"
-              />
-            </div>
+              {/* Section heading */}
+              <h2 className="mb-3 text-center text-sm font-semibold leading-tight tracking-wide text-[#333] md:text-xs lg:text-base">
+                {group.title}
+              </h2>
 
-            {/* ===== MEMBERSHIPS ===== */}
-            <div
-              className="accreditation-section"
-              data-aos="fade-left"
-              data-aos-duration="1000"
-            >
-              <h2 className="section-title">MEMBERSHIPS</h2>
-              <div className="membership-row">
-                <motion.img
-                  src="/assets/images/images.png"
-                  alt="EAIE Membership"
-                  loading="lazy"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.3 }}
-                  className="accreditation-img"
-                />
-                <motion.img
-                  src="/assets/images/nafsa.jpg"
-                  alt="NAFSA Membership"
-                  loading="lazy"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.3 }}
-                  className="accreditation-img"
-                />
+              {/* Section logos */}
+              <div
+                className={`mx-auto grid w-full max-w-[480px] items-center gap-3 sm:gap-4 ${
+                  group.logos.length === 1 ? "grid-cols-1" : "grid-cols-2"
+                }`}
+              >
+                {group.logos.map((logo) => (
+                  <LogoItem key={logo.src} logo={logo} />
+                ))}
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* ===== MOBILE VIEW ===== */}
-        <div className="mobile-static mt-8">
-          <div className="accreditation-wrapper">
-            {/* Accreditation */}
-            <div
-              className="accreditation-section"
-              data-aos="zoom-in"
-              data-aos-duration="1000"
-            >
-              <h2 className="section-title">ACCREDITATION</h2>
-              <img
-                src="/assets/images/icef.webp"
-                alt="ICEF Accreditation"
-                loading="lazy"
-                className="accreditation-img"
-              />
-            </div>
-
-            {/* Certifications */}
-            <div
-              className="accreditation-section"
-              data-aos="zoom-in"
-              data-aos-duration="1000"
-            >
-              <h2 className="section-title">CERTIFICATIONS</h2>
-              <img
-                src="/assets/images/ets.jpeg"
-                alt="ETS Certification"
-                loading="lazy"
-                className="accreditation-img"
-              />
-            </div>
-
-            {/* Memberships */}
-            <div
-              className="accreditation-section"
-              data-aos="zoom-in"
-              data-aos-duration="1000"
-            >
-              <h2 className="section-title">MEMBERSHIPS</h2>
-              <div className="membership-row">
-                <img
-                  src="/assets/images/images.png"
-                  alt="EAIE Membership"
-                  loading="lazy"
-                  className="accreditation-img"
-                />
-                <img
-                  src="/assets/images/nafsa.jpg"
-                  alt="NAFSA Membership"
-                  loading="lazy"
-                  className="accreditation-img"
-                />
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
-    </>
+    </section>
   );
 });
 
